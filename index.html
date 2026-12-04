@@ -15,6 +15,12 @@
                 font-weight: bold;
             }
 
+            .controls {
+                display: flex;
+                justify-content: center;
+                gap: 12px;
+            }
+
             button {
                 padding: 10px 20px;
                 font-size: 16px;
@@ -27,15 +33,30 @@
                 background: #2563eb;
                 color: white;
             }
+
+            #btn:hover {
+                background: #1d4ed8;
+            }
+
+            #reset {
+                background: #dc2626;
+                color: white;
+            }
+
+            #reset:hover {
+                background: #b91c1c;
+            }
         </style>
     </head>
     <body>
         <h1>Hello</h1>
-        <p>Web</p>
+        <p>*Insert Name*</p>
 
-        <button id="btn">Click me</button>
-        <button id="reset">Reset</button>
         <p id="count">Clicks: 0</p>
+        <div class="controls">
+            <button id="btn">Click me</button>
+            <button id="reset">Reset</button>
+        </div>
 
         <script>
         let clicks = 0;
