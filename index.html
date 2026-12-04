@@ -50,7 +50,8 @@
     </head>
     <body>
         <h1>Hello</h1>
-        <p>*Insert Name*</p>
+        <p id="greet">*Insert Name*</p>
+        <input id="inputName" placeholder="Type your name">
 
         <p id="count">Clicks: 0</p>
         <div class="controls">
@@ -63,6 +64,8 @@
         const btn = document.getElementById("btn");
         const resetBtn = document.getElementById("reset");
         const count = document.getElementById("count");
+        const greet = document.getElementById("greet");
+        const inputName = document.getElementById("inputName");
 
         btn.addEventListener("click", () => {
             clicks++;
@@ -72,6 +75,14 @@
         resetBtn.addEventListener("click", () => {
             clicks = 0;
             count.textContent = "Clicks: " + clicks;
+        });
+
+        inputName.addEventListener("input", () => {
+            if (inputName.value) {
+                greet.textContent = inputName.value;
+            } else {
+                greet.textContent = "*Insert Name*";
+            }
         });
         </script>
     </body>
