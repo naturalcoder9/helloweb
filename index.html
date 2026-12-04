@@ -4,15 +4,50 @@
         <title>My first page</title>
         <style>
             body {
+                margin: 0;                     /* browsers add a default margin; remove it */
+                min-height: 100vh;             /* 100vh = 100% of the screen height */
+                display: flex;
+                flex-direction: column;        /* stack children vertically */
+                justify-content: center;       /* centre vertically */
+                align-items: center;           /* centre horizontally */
                 font-family: sans-serif;
-                background: #f4f4f4;
+                color: white;
+                text-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);   /* keeps text readable on busy photos */
+                background:
+                    linear-gradient(rgba(20, 12, 5, 0.45), rgba(20, 12, 5, 0.45)),
+                    url("bg.jpg") center 35% / cover no-repeat;
+            }
+
+            h1 {
+                font-size: 50px;
+                margin: 0;
+            }
+
+            #inputName {
+                background: transparent;
+                border: none;
+                border-bottom: 2px solid rgba(255, 255, 255, 0.7);
+                color: white;
+                font-size: 24px;
                 text-align: center;
-                margin-top: 80px;
+                width: 400px;
+                outline: none;             /* removes the blue focus box */
+            }
+
+            #inputName::placeholder {
+                color: rgba(255, 255, 255, 0.6);
+            }
+
+            #greet {
+                font-size: 48px;
+                font-weight: 500;
+                cursor: pointer;
             }
 
             #count {
                 font-size: 48px;
                 font-weight: bold;
+                color: #fde7c4;
             }
 
             .controls {
@@ -30,26 +65,28 @@
             }
 
             #btn {
-                background: #2563eb;
+                background: #d97706;
                 color: white;
             }
 
             #btn:hover {
-                background: #1d4ed8;
+                background: #b45309;
             }
 
             #reset {
-                background: #dc2626;
+                background: rgba(255, 255, 255, 0.15);
+                border: 1px solid rgba(255, 255, 255, 0.4);
+                backdrop-filter: blur(6px);
                 color: white;
             }
 
             #reset:hover {
-                background: #b91c1c;
+                background: rgba(255, 255, 255, 0.28);
             }
         </style>
     </head>
     <body>
-        <h1>Hello</h1>
+        <h1>*insert motivational quote*</h1>
         <p id="greet">*Insert Name*</p>
         <input id="inputName" placeholder="Type your name">
 
@@ -60,29 +97,44 @@
         </div>
 
         <script>
-        let clicks = 0;
+        let clicks = Number(localStorage.getItem("clicks")) || 0;
         const btn = document.getElementById("btn");
         const resetBtn = document.getElementById("reset");
         const count = document.getElementById("count");
         const greet = document.getElementById("greet");
         const inputName = document.getElementById("inputName");
 
+        count.textContent = "Clicks: " + clicks;
+        const savedName = localStorage.getItem("name");
+        if (savedName) {
+            greet.textContent = "Good morning, " + savedName + ".";
+            inputName.style.display = "none";
+        }
+
         btn.addEventListener("click", () => {
             clicks++;
             count.textContent = "Clicks: " + clicks;
+            localStorage.setItem("clicks", clicks);
         });
 
         resetBtn.addEventListener("click", () => {
             clicks = 0;
             count.textContent = "Clicks: " + clicks;
+            localStorage.setItem("clicks", clicks);
         });
 
-        inputName.addEventListener("input", () => {
-            if (inputName.value) {
-                greet.textContent = inputName.value;
-            } else {
-                greet.textContent = "*Insert Name*";
+        inputName.addEventListener("keydown", (e) => {
+            if (e.key === "Enter" && inputName.value.trim()) {
+                greet.textContent = "Good morning, " + inputName.value.trim() + ".";
+                inputName.style.display = "none";          // hide the box
+                localStorage.setItem("name", inputName.value.trim());
             }
+        });
+
+        greet.addEventListener("click", () => {
+            inputName.style.display = "";                         // show the box again
+            inputName.value = localStorage.getItem("name") || ""; // prefill the current name
+            inputName.focus();                                    // put the cursor in it
         });
         </script>
     </body>
