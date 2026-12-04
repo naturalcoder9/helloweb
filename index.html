@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>My first page</title>
+        <style>
+            body {
+                font-family: sans-serif;
+                background: #f4f4f4;
+                text-align: center;
+                margin-top: 80px;
+            }
+
+            #count {
+                font-size: 48px;
+                font-weight: bold;
+            }
+
+            button {
+                padding: 10px 20px;
+                font-size: 16px;
+                border: none;
+                border-radius: 8px;
+                cursor: pointer;
+            }
+
+            #btn {
+                background: #2563eb;
+                color: white;
+            }
+        </style>
+    </head>
+    <body>
+        <h1>Hello</h1>
+        <p>Web</p>
+
+        <button id="btn">Click me</button>
+        <button id="reset">Reset</button>
+        <p id="count">Clicks: 0</p>
+
+        <script>
+        let clicks = 0;
+        const btn = document.getElementById("btn");
+        const resetBtn = document.getElementById("reset");
+        const count = document.getElementById("count");
+
+        btn.addEventListener("click", () => {
+            clicks++;
+            count.textContent = "Clicks: " + clicks;
+        });
+
+        resetBtn.addEventListener("click", () => {
+            clicks = 0;
+            count.textContent = "Clicks: " + clicks;
+        });
+        </script>
+    </body>
+</html>
